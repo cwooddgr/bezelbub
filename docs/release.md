@@ -2,7 +2,7 @@
 
 > **Author:** Claude Code (coder) · **Date:** 2026-09-26 · **Status:** moved verbatim from `CLAUDE.md` when it was slimmed (decided-by-user 2026-09-26); provenance stamps inside the text are the originals.
 
-**App Store status:** 3.6.0 (macOS build 20 / iOS build 16; iPad mini A20 Pro and PROLED MacBook Pros, 48 devices) was submitted on both platforms 2026-11-15 and is waiting for review. 3.5.0 (macOS 19 / iOS 15) is live; it was submitted 2026-10-18 and the release watch recorded it live on iOS by 2026-10-19 and on macOS by 2026-10-23. Inventory: `docs/release-inventories/3.6.0.md`. Update this line at every submission so the session-start status check stays accurate.
+**App Store status:** 3.6.0 (macOS build 20 / iOS build 16; iPad mini A20 Pro and PROLED MacBook Pros, 48 devices) was submitted on both platforms 2026-11-15 and is live: the release watch recorded iOS live on 2026-11-16 and macOS on 2026-11-19. 3.5.0 (macOS 19 / iOS 15) was the previous release; it was submitted 2026-10-18 and the release watch recorded it live on iOS by 2026-10-19 and on macOS by 2026-10-23. Inventory: `docs/release-inventories/3.6.0.md`. Update this line at every submission so the session-start status check stays accurate.
 
 ### Releasing
 
