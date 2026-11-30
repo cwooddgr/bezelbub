@@ -2,7 +2,7 @@
 
 ## Platform listings
 
-Bezelbub has both a native macOS build and a native iOS/iPadOS build. Apple handles these as **two separate App Store Connect records**, one per platform, even though they share the bundle ID `co.dgrlabs.bezelbub`. The two records can (and should) be linked via **Universal Purchase** in App Store Connect so a single purchase unlocks both platforms.
+Bezelbub has both a native macOS build and a native iOS/iPadOS build. Apple handles these as **two separate App Store Connect records**, one per platform, even though they share the bundle ID `co.dgrlabs.bezelbub`. The two records can (and should) be linked via **Universal Purchase** in App Store Connect so the app is one product across platforms. Bezelbub is free, so the link matters for sharing one listing and one set of reviews, not for unlocking a purchase.
 
 Practical plan:
 - Create a Mac App record with the macOS binary.
@@ -69,7 +69,7 @@ VoiceOver labels across the editor, export controls, and Share Extension.
 PRIVACY-RESPECTING
 Everything runs on-device. No accounts, no uploads, no telemetry, no tracking.
 
-Universal Purchase — buy once, use on Mac, iPhone, and iPad.
+Bezelbub is free, and it runs on Mac, iPhone, and iPad.
 ```
 
 ## What's New in This Version — v3.4.0 (4000 chars max)
