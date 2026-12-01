@@ -1,8 +1,8 @@
 # Bezelbub
 
-macOS + iOS app that composites device bezels onto screenshots and screen recordings. Built with SwiftUI, targeting macOS 14+ and iOS 17+. Tier 1, live on the Mac and iOS App Stores. Also ships the headless `bezelbub` CLI (GitHub release + Homebrew tap) and an MCP server (`bezelbub-mcp/`, npm `@dgr_labs/bezelbub-mcp`). Bundle ID `co.dgrlabs.bezelbub`, team `2CTUXD4C44`, ASC app id `6759073631`.
+macOS + iOS app that composites device bezels onto screenshots and screen recordings. Built with SwiftUI, targeting macOS 14+ and iOS 17+. Tier 1. Also ships the headless `bezelbub` CLI (GitHub release + Homebrew tap) and an MCP server (`bezelbub-mcp/`, npm `@dgr_labs/bezelbub-mcp`). Team `2CTUXD4C44`.
 
-**Status: 3.6.0 (macOS build 20 / iOS build 16, 48 devices) is live on both platforms (iOS 2026-11-16, macOS 2026-11-19, per the release watch). CLI 1.6.0 released 2026-11-15; MCP 1.6.0 on npm and the official registry. The 14" PROLED capture table is still the inferred native size only.** Replace this line at each submission and outcome so the session-start status check stays accurate; history goes in `docs/release.md`.
+**Status (2026-12-01):** 3.6.0 (macOS 20, iOS 16) has been live since 2026-11-16 on iOS and 2026-11-19 on macOS, with nothing pending, alongside CLI 1.6.0 and MCP 1.6.0 (2026-11-15); the 14" PROLED capture table is still the inferred native size only.
 
 ## Docs map
 
@@ -10,7 +10,7 @@ macOS + iOS app that composites device bezels onto screenshots and screen record
 |---|---|
 | Project structure, engine/adapters architecture, MCP server detail, bezel-asset regeneration | `docs/architecture.md` |
 | CLI flags, output rules, exit codes | `docs/cli.md` |
-| Archive/export/upload recipe, submitting to App Review, status history | `docs/release.md` |
+| Archive/export/upload recipe, status history, what the next version must change | `docs/release.md` |
 | MCP registry and directory listings | `bezelbub-mcp/REGISTRY_SUBMISSIONS.md` |
 | App Store listing copy | `APP_STORE_METADATA.md` |
 | Decisions and rationale (padding, 2026-10-18 onward) | `docs/decisions.md` |
@@ -23,7 +23,8 @@ The apps are generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) fr
 
 ```sh
 xcodegen generate
-open Bezelbub.xcodeproj
+xcodebuild -project Bezelbub.xcodeproj -scheme Bezelbub -destination 'generic/platform=macOS' build
+xcodebuild -project Bezelbub.xcodeproj -scheme Bezelbub-iOS -destination 'generic/platform=iOS Simulator' build
 ```
 
 The engine + CLI build with SwiftPM:
@@ -37,13 +38,7 @@ swift build --product bezelbub   # just the CLI
 
 MCP server (from `bezelbub-mcp/`): `npm test`. Bezel masks and `screen-regions.json`: `Scripts/generate-screen-regions.swift` (details in `docs/architecture.md`).
 
-Targets: **Bezelbub** (macOS), **Bezelbub-iOS** (iOS), **BezelbubShareExtension** (embedded in Bezelbub-iOS), and **bezelbub** (SwiftPM CLI in `BezelbubKit/`, not in the Xcode project). Schemes: **Bezelbub** (macOS app), **Bezelbub-iOS** (iOS app + share extension).
-
-## Architecture in brief
-
-- `BezelbubKit/` is the UI-free engine (Core Graphics, runs offscreen; bezel/mask assets via `Bundle.module`). `BezelbubVideoKit` is a separate library product for video (AVFoundation/CoreImage) so the share extension doesn't link it.
-- The apps (`Shared/`, `macOS/`, `iOS/`), the share extension, and the CLI are thin clients of that package. The MCP server wraps the CLI over a process boundary (`frame_image`, `frame_video`, `list_devices`).
-- `Apple Product Bezels/` is gitignored source art, local reference only.
+The Xcode project has no test target; the engine tests are the SwiftPM ones above. Targets and schemes are listed in `docs/architecture.md`.
 
 ## Rules that have bitten us
 
@@ -58,10 +53,11 @@ Targets: **Bezelbub** (macOS), **Bezelbub-iOS** (iOS), **BezelbubShareExtension*
 
 Glama listing skipped: its checks run on Linux, so a macOS-only server would never be searchable (2026-09-11). The MCP update check runs on demand during a tool call, at most every six hours, never on a timer or at startup (2026-09-13; `bezelbub-mcp/src/update-check.ts`). Rationale in `docs/architecture.md`.
 
-## Releases
+## App Store
 
-- **Who submits**: the workspace `CLAUDE.md` standing permission (decided-by-user 2026-09-21); never resubmit after a rejection without asking. Mechanics and the ASC calls in `docs/release.md`.
-- **Session-start check** (decided-by-user 2026-11-15): while the status line shows a submitted version, check it with `../otd/Scripts/asc_release_status.py --bundle-id co.dgrlabs.bezelbub` (marketroid venv; swap its platform tuple to `("IOS", "MAC_OS")`). Bezelbub has no supportbot guide, and the release watch handles marketroid, so on `READY_FOR_SALE` release-sync means replacing the status lines here and in `docs/release.md`.
-- Before any submission, read `../APP_STORE_REJECTIONS.md` and `../APP_STORE_RELEASE.md`.
-- Bump `MARKETING_VERSION` and each `CURRENT_PROJECT_VERSION` in `project.yml` (macOS and iOS build numbers run independently), `xcodegen generate`, commit, tag `vX.Y.Z`; then archive/export per scheme and run `Scripts/asc_prepare_version.py` (`--submit` only on Charlie's say-so). Full recipe in `docs/release.md`.
+- Bundle ID `co.dgrlabs.bezelbub`, ASC app `6759073631`, platforms macOS and iOS, release-watch key `bezelbub`. No supportbot guide.
+- Archive and upload: `docs/release.md`, "Releasing" (automatic signing with Xcode's signed-in account; `Scripts/asc_prepare_version.py`, with `--submit` only once Charlie says "submit it").
+- The next version must change the live description on both platforms; see `docs/release.md`, "Pending for the next version" (decided-by-user 2026-11-30).
 - The CLI (`cli-vX.Y.Z` release + Homebrew tap) and the MCP server (npm + registry) are separate releases, but the MCP version mirrors the CLI version (decided-by-user 2026-11-15; MCP jumped 0.4.0 → 1.6.0). Publishing the MCP server needs Charlie (npm OTP, browser device flow for `mcp-publisher login github`).
+
+Releases follow the `app-store-release` skill.
