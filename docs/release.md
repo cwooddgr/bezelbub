@@ -2,7 +2,7 @@
 
 > **Author:** Claude Code (coder) · **Date:** 2026-09-26 · **Status:** moved verbatim from `CLAUDE.md` when it was slimmed (decided-by-user 2026-09-26); provenance stamps inside the text are the originals.
 
-**App Store status:** 3.7.0 (macOS build 21 / iOS build 17; Apple Watch Series 11 and Ultra 4, 51 devices) was submitted on both platforms 2026-12-12, then pulled from review minutes later at Charlie's call ("1a") so a Watch screenshot can be added to the Mac, iPhone 6.9", and iPad 13" sets; App Store Connect doesn't allow screenshot changes while a version waits for review. Both versions are DEVELOPER_REJECTED with builds, text, and keywords in place; the release-watch registrations were removed and must be re-added at resubmission. 3.6.0 (macOS 20 / iOS 16) is the live release. Inventory: `docs/release-inventories/3.7.0.md`. Update this line at every submission.
+**App Store status:** 3.7.0 (macOS build 21 / iOS build 17; Apple Watch Series 11 and Ultra 4, 51 devices) is waiting for review on both platforms. It was submitted 2026-12-12, pulled minutes later to add a Watch screenshot (App Store Connect doesn't allow screenshot changes while a version waits for review), and resubmitted unchanged the same day after Charlie dropped the screenshot ("too much trouble"): review submissions `a56dce01-…` macOS and `cef9a56f-…` iOS, registered with the release watch. The listing's screenshots still show no Watch; framed Watch source images are in `App Store Screenshots/v3/Raw Screenshots/Watch/` (gitignored) if that changes. 3.6.0 (macOS 20 / iOS 16) is the live release. Inventory: `docs/release-inventories/3.7.0.md`. Update this line at every submission.
 
 ### Pending for the next version
 
