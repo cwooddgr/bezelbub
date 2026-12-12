@@ -41,3 +41,15 @@ Release order (proposed-by-agent, followed 2026-10-18): the CLI ships before the
 - **Cut 3.6.0 without the 14" PROLED numbers** (decided-by-user 2026-11-15, Charlie answered "b" when asked whether to wait for the 14" or cut now). Other 14" sizes match by aspect ratio.
 - **The MCP server's version mirrors the CLI's** (decided-by-user 2026-11-15, Charlie: "I think the MCP version should mirror the CLI version", after asking for meaningful bumps and why MCP was under 1.0). So MCP went from 0.4.0 to 1.6.0 alongside CLI 1.6.0. Nothing had recorded a reason for staying under 1.0; it started at 0.1.0 in July and was never declared stable.
 - **Say when an image looks like a camera photo** (decided-by-user 2026-11-15, Charlie answered "a"; for the release after 3.6.0, not built yet). A user picked a 4032×3024 iPhone camera photo and got "No matching device found for 4032×3024 screenshot." I proposed checking for common iPhone camera sizes (4032×3024, 8064×6048, and their portrait forms) and telling the user to pick a screenshot instead.
+
+## Weekly bezel watch, and Apple Watch packs stay out
+
+> **Author:** Claude Code (coder)
+> **Date:** 2026-12-12
+> **Status:** the job and the Watch answer are decided-by-user; the mechanics are proposed-by-agent
+
+Charlie asked for it: "please check once a week for new product bezels from apple, and if they have any, download them and build them into bezelbub. you can notify leo when this happens. no need to tell him anything unless there's something new." He also said to run it on dgrhub, not as a cloud routine.
+
+Asked whether the job should build new Apple Watch packs too, Charlie chose "a": no. Watch packs are recorded as skipped in `Scripts/bezel-watch/known-packs.json` and reported to leo for his decision, never built automatically.
+
+My choices, not confirmed by Charlie: the job commits and pushes to `main` but never cuts a release or touches versions or App Store text; Vision Pro, Keynote, new product categories, and folded or angled views are handled like Watch packs; leo hears about a failed check only after two weeks running; it runs Sundays at 18:17 MT so the result is in leo's inbox before his Monday cycle; and the integration session uses Claude Opus 5.5.
