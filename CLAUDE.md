@@ -10,7 +10,8 @@ macOS + iOS app that composites device bezels onto screenshots and screen record
 |---|---|
 | Project structure, engine/adapters architecture, MCP server detail, bezel-asset regeneration | `docs/architecture.md` |
 | CLI flags, output rules, exit codes | `docs/cli.md` |
-| Archive/export/upload recipe, status history, what the next version must change | `docs/release.md` |
+| Archive/export/upload recipe, what the next version must change | `docs/release.md` |
+| Status history (old status lines, newest first) | `docs/status.md` |
 | MCP registry and directory listings | `bezelbub-mcp/REGISTRY_SUBMISSIONS.md` |
 | App Store listing copy | `APP_STORE_METADATA.md` |
 | Decisions and rationale (padding, 2026-10-18 onward) | `docs/decisions.md` |
