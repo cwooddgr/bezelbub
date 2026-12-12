@@ -16,6 +16,7 @@ macOS + iOS app that composites device bezels onto screenshots and screen record
 | Decisions and rationale (padding, 2026-10-18 onward) | `docs/decisions.md` |
 | Release inventories for marketroid | `docs/release-inventories/` |
 | Design plans | `docs/plans/` |
+| Weekly Apple bezel watch (dgrhub job, house unit `bezel-watch`; builds new packs in and tells leo) | `Scripts/bezel-watch/` |
 
 ## Build
 

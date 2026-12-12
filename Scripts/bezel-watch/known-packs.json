@@ -1,0 +1,114 @@
+{
+  "about": "Apple product-bezel downloads Bezelbub has already handled. Maintained by Scripts/bezel-watch (weekly on dgrhub). status: built (in the catalog) or skipped (note says why).",
+  "checked": "2026-12-12",
+  "packs": {
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-TV.dmg": {
+      "content_length": "30886385",
+      "last_modified": "Sat, 04 Jan 2025 02:01:55 GMT",
+      "note": "appletv4k",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Series-11-2025.dmg": {
+      "content_length": "357953080",
+      "last_modified": "Fri, 12 Sep 2025 02:32:02 GMT",
+      "note": "Apple Watch: Bezelbub has never shipped Watch bezels",
+      "status": "skipped"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Ultra-4-2026.dmg": {
+      "content_length": "41521861",
+      "last_modified": "Tue, 03 Nov 2026 21:47:55 GMT",
+      "note": "Apple Watch: Bezelbub has never shipped Watch bezels",
+      "status": "skipped"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-MacBook-Air-M5.dmg": {
+      "content_length": "46121412",
+      "last_modified": "Tue, 31 Mar 2026 00:26:54 GMT",
+      "note": "macbookairm513, macbookairm515",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-MacBook-Neo.dmg": {
+      "content_length": "24631781",
+      "last_modified": "Mon, 30 Mar 2026 22:51:51 GMT",
+      "note": "macbookneo",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-MacBook-Pro-M5.dmg": {
+      "content_length": "29605850",
+      "last_modified": "Tue, 31 Mar 2026 01:56:30 GMT",
+      "note": "macbookprom514, macbookprom516",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-MacBook-Pro-PROLED-XDR-Display.dmg": {
+      "content_length": "14134726",
+      "last_modified": "Wed, 28 Oct 2026 17:39:00 GMT",
+      "note": "macbookproproled14, macbookproproled16",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-Studio-Displays.dmg": {
+      "content_length": "56119732",
+      "last_modified": "Tue, 07 Apr 2026 22:18:43 GMT",
+      "note": "studiodisplay (all four PNGs are pixel-identical)",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iMac-M4.dmg": {
+      "content_length": "95428207",
+      "last_modified": "Wed, 08 Apr 2026 14:22:20 GMT",
+      "note": "imacm4",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPad-(A16).dmg": {
+      "content_length": "10679583",
+      "last_modified": "Tue, 14 Apr 2026 21:16:12 GMT",
+      "note": "ipada16",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPad-Air-(M4).dmg": {
+      "content_length": "12423692",
+      "last_modified": "Tue, 14 Apr 2026 21:14:23 GMT",
+      "note": "ipadair11m4, ipadair13m4",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPad-Pro-(M5).dmg": {
+      "content_length": "6787021",
+      "last_modified": "Tue, 14 Apr 2026 21:14:25 GMT",
+      "note": "ipadpro11m5, ipadpro13m5",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPad-mini-(A20-Pro).dmg": {
+      "content_length": "5209169",
+      "last_modified": "Tue, 03 Nov 2026 01:01:14 GMT",
+      "note": "ipadminia20pro",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPhone-16.dmg": {
+      "content_length": "272784853",
+      "last_modified": "Sat, 04 Jan 2025 02:01:55 GMT",
+      "note": "iphone16 family",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPhone-17.dmg": {
+      "content_length": "265205982",
+      "last_modified": "Fri, 12 Sep 2025 23:57:22 GMT",
+      "note": "iphone17 family and iphoneair",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPhone-18.dmg": {
+      "content_length": "144149642",
+      "last_modified": "Wed, 09 Sep 2026 20:59:00 GMT",
+      "note": "iphone18pro, iphone18promax (the pack has no base 18)",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Bezel-iPhone-Duo.dmg": {
+      "content_length": "452785429",
+      "last_modified": "Wed, 14 Oct 2026 20:48:23 GMT",
+      "note": "iphoneduo, iphoneduoouter, iphoneduoouteropen; the Inner Partially Open PSDs can't composite flat",
+      "status": "built"
+    },
+    "https://devimages-cdn.apple.com/design/resources/download/Keynote-Live-Video-Product-Bezel.dmg": {
+      "content_length": "8784517",
+      "last_modified": "Sat, 04 Jan 2025 02:03:24 GMT",
+      "note": "Keynote live-video bezel, not a PNG pack",
+      "status": "skipped"
+    }
+  }
+}
