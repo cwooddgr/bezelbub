@@ -150,6 +150,9 @@ struct Frame: AsyncParsableCommand {
         case .landscape: isLandscape = true
         case .auto: isLandscape = device.landscapeOnly || screenshot.width > screenshot.height
         }
+        if isLandscape && !device.hasLandscapeBezel {
+            throw fail("\(device.displayName) has only a portrait bezel, so it can't frame a landscape screenshot.", code: .usage)
+        }
 
         // --- Resolve background (images support transparency, so nil = clear;
         // the explicit "transparent" keyword is a synonym for the default) ---
@@ -260,6 +263,9 @@ struct Frame: AsyncParsableCommand {
         case .portrait: isLandscape = false
         case .landscape: isLandscape = true
         case .auto: isLandscape = device.landscapeOnly || videoWidth > videoHeight
+        }
+        if isLandscape && !device.hasLandscapeBezel {
+            throw fail("\(device.displayName) has only a portrait bezel, so it can't frame a landscape recording.", code: .usage)
         }
 
         // --- Resolve background. "transparent" exports HEVC-with-alpha .mov;

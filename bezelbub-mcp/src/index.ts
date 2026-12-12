@@ -145,7 +145,7 @@ server.registerTool(
     description:
       "Frame a screenshot in an Apple device bezel, i.e. make a device " +
       "mockup: put a screenshot inside a realistic iPhone, iPad, Mac, iMac, " +
-      "or Apple TV frame. Use for requests like 'frame this screenshot in an " +
+      "Apple Watch, or Apple TV frame. Use for requests like 'frame this screenshot in an " +
       "iPhone bezel', 'device mockup', 'make this look like it's on an iPad', " +
       "or App Store / marketing imagery. Input: PNG, JPEG, or HEIC file on " +
       "disk. Output: a framed PNG written next to the input (or at " +
@@ -245,7 +245,7 @@ server.registerTool(
     title: "List device bezels / match a screenshot to devices",
     description:
       "List the Apple device bezels available for framing (iPhones, iPads, " +
-      "MacBooks, iMac, Apple TV) with their ids, color options, and screen " +
+      "MacBooks, iMac, Apple Watches, Apple TV) with their ids, color options, and screen " +
       "pixel sizes, or find which devices fit a given screenshot, screen " +
       "recording, or WxH pixel size ('which iPhone matches a 1206x2622 " +
       "screenshot?'). With input_path or dimensions, returns {width, height, " +

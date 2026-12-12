@@ -55,7 +55,8 @@ struct Devices: AsyncParsableCommand {
         }
 
         for device in devices {
-            let orientation = device.hasPortraitBezel ? "portrait + landscape" : "landscape"
+            let orientation = !device.hasPortraitBezel ? "landscape"
+                : device.hasLandscapeBezel ? "portrait + landscape" : "portrait"
             let colors = device.colors.map(\.id).joined(separator: ", ")
             print(device.id)
             print("    name:    \(device.displayName)")

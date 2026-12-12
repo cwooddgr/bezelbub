@@ -100,9 +100,11 @@ final class AppState {
         let regions = ScreenRegionDetector.bundledRegions
         for device in devices {
             for color in device.colors {
-                let landscapeFileName = device.bezelFileName(color: color, landscape: true)
-                assert(regions[landscapeFileName] != nil,
-                       "Missing precomputed screen region for \(landscapeFileName)")
+                if device.hasLandscapeBezel {
+                    let landscapeFileName = device.bezelFileName(color: color, landscape: true)
+                    assert(regions[landscapeFileName] != nil,
+                           "Missing precomputed screen region for \(landscapeFileName)")
+                }
                 if device.hasPortraitBezel {
                     let portraitFileName = device.bezelFileName(color: color, landscape: false)
                     assert(regions[portraitFileName] != nil,

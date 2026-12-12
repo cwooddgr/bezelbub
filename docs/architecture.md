@@ -49,6 +49,8 @@ The flood fill seeds from the image center; when that pixel is opaque (the iPhon
 
 After generating, check each new region against the panel resolution on Apple's tech-specs page; iPhones and iPads must match within the matcher's ±1 px. The iPad mini (A20 Pro) art (Nov 2026) has a one-pixel alpha-30 antialiasing ring around the hole, so the flood fill came out 2 px short on each axis (2314×1510 against the 2316×1512 panel) and real screenshots wouldn't match. We zeroed the alpha ≤ 30 pixels that touch the hole, inside the hole's bounding box plus one pixel. The masks already included those pixels, so the composites look the same. `testIPadMiniA20ProMatchesItsNativeResolution` guards that fix.
 
+Apple Watch (added 2026-12-12) is portrait only: `hasLandscapeBezel: false`, so `bezelFileName` always returns the `-p` file, the matcher and suggestions skip Watches for landscape input, and the CLI refuses `--orientation landscape` for them. Apple's Watch art draws the case and band together, and each case comes with only some bands, so each case-and-band pairing is one `DeviceColor` ("Natural Titanium with Stone Gray Sport Band"); there is no separate band setting. The Ultra 4 art (Nov 2026) fills its screen with near-transparent pixels (alpha 4) instead of alpha 0, so the flood fill found no screen at all. We set every alpha ≤ 4 pixel connected to the image center to fully transparent, which leaves exactly the 422×514 panel; `testWatchScreenshotsIdentifyTheirWatch` guards that. Series 11 art needed nothing: its screens are 374×446 (42mm) and 416×496 (46mm), and 416×496 is also what Series 10 and Series 12 capture at, per App Store Connect's screenshot specifications.
+
 
 ### Targets
 

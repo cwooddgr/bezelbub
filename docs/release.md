@@ -10,6 +10,10 @@
 
 The next submission (3.6.1 or 3.7.0) must update the live App Store description on both the iOS and macOS records. Change the last line from "Universal Purchase — buy once, use on Mac, iPhone, and iPad." to "Bezelbub is free, and it runs on Mac, iPhone, and iPad." (`APP_STORE_METADATA.md` already has the new line.) No promotional-text change now. As always, nothing goes to Apple until Charlie says "submit it" for that version.
 
+> **Author:** Claude Code (coder) · **Date:** 2026-12-12 · **Status:** the feature is decided-by-user; the listing note is proposed-by-agent
+
+The next version also adds Apple Watch (Series 11 42mm and 46mm, and Ultra 4; 51 devices, up from 48). Its What's New and the description's device paragraph on both platforms should say so. The CLI and MCP server need a release too (the MCP manifest, README, and tool descriptions already say 51 devices and Apple Watch; tool schemas are unchanged, and `devices --json` gains a `hasLandscapeBezel` field).
+
 ### Releasing
 
 > **Author:** Claude Code (coder) · **Date:** 2026-09-11 · **Status:** proposed-by-agent (mechanics as run for 3.4.0; the App Store as the only macOS channel is assumed from 3.3.0 onward, not confirmed)

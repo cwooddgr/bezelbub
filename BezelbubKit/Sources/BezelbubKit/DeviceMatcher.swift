@@ -63,6 +63,8 @@ public enum DeviceMatcher {
                     ))
                 }
             } else {
+                // Portrait-only devices (Apple Watch) are never captured sideways.
+                if isLandscape && !device.hasLandscapeBezel { continue }
                 let regionW = Int(region.width)
                 let regionH = Int(region.height)
                 let regionPortraitW = min(regionW, regionH)

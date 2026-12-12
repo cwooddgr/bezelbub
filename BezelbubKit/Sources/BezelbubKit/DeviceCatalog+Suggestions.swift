@@ -107,7 +107,7 @@ public extension DeviceMatcher {
         return devices
             .compactMap { device -> (match: Match, aspectError: Double)? in
                 guard let region = device.screenRegion,
-                      isLandscape || device.hasPortraitBezel
+                      isLandscape ? device.hasLandscapeBezel : device.hasPortraitBezel
                 else { return nil }
                 let regionAspect = Double(max(region.width, region.height))
                     / Double(min(region.width, region.height))

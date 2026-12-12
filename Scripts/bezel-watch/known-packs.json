@@ -11,14 +11,14 @@
     "https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Series-11-2025.dmg": {
       "content_length": "357953080",
       "last_modified": "Fri, 12 Sep 2025 02:32:02 GMT",
-      "note": "Apple Watch: not built (decided-by-user 2026-12-12; docs/decisions.md)",
-      "status": "skipped"
+      "note": "applewatchs1142, applewatchs1146 (all 22 case and band pairings each)",
+      "status": "built"
     },
     "https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Ultra-4-2026.dmg": {
       "content_length": "41521861",
       "last_modified": "Tue, 03 Nov 2026 21:47:55 GMT",
-      "note": "Apple Watch: not built (decided-by-user 2026-12-12; docs/decisions.md)",
-      "status": "skipped"
+      "note": "applewatchultra4 (all 6 pairings; screen alpha 4 cleared to 0)",
+      "status": "built"
     },
     "https://devimages-cdn.apple.com/design/resources/download/Bezel-MacBook-Air-M5.dmg": {
       "content_length": "46121412",

@@ -2,7 +2,7 @@
 
 MCP (Model Context Protocol) server for [Bezelbub](https://dgrlabs.co): frame
 screenshots and screen recordings in realistic Apple device bezels — iPhone,
-iPad, MacBook, iMac, and Apple TV device mockups — straight from an AI
+iPad, MacBook, iMac, Apple Watch, and Apple TV device mockups — straight from an AI
 assistant. Supports transparent HEVC-with-alpha video export (with an optional
 VP9/WebM copy for Chrome/Firefox).
 
@@ -100,7 +100,7 @@ to black for video. Returns JSON:
 
 ### `list_devices`
 
-List the 48-device bezel catalog (ids, colors, screen pixel sizes). With
+List the 51-device bezel catalog (ids, colors, screen pixel sizes). With
 `input_path` or `dimensions` (`"1206x2622"`), find which devices fit a given
 screenshot, recording, or pixel size instead. Filtered results return
 `{width, height, matches, nearest}`; an empty `matches` array means no exact

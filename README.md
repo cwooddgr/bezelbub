@@ -1,6 +1,6 @@
 # Bezelbub
 
-Bezelbub puts your screenshots and screen recordings inside realistic Apple device bezels, so you get pixel-accurate device mockups for iPhone, iPad, Mac, and Apple TV as framed images and videos. You can use it three ways:
+Bezelbub puts your screenshots and screen recordings inside realistic Apple device bezels, so you get pixel-accurate device mockups for iPhone, iPad, Mac, Apple Watch, and Apple TV as framed images and videos. You can use it three ways:
 
 - As a **macOS and iOS app**. Drop in a screenshot or a video, and Bezelbub picks the matching device and frames it.
 - As a **headless command-line tool**, `bezelbub` (`brew install cwooddgr/tap/bezelbub`). Frame a screenshot from a script, add a device frame to a screen recording, or export a transparent HEVC-with-alpha video with a VP9/WebM copy for Chrome and Firefox. We built it for shell scripts, CI, and AI agents. [Jump to the CLI docs.](#the-bezelbub-command-line-tool)
@@ -10,7 +10,7 @@ Bezelbub puts your screenshots and screen recordings inside realistic Apple devi
 
 ## What you can do with it
 
-- **Let it find the device.** Drop in a screenshot or video and you get the right bezel. We recognize iPhones and iPads by their exact resolution. For Macs, iMac, Studio Display, and Apple TV we recognize the capture size of each macOS display zoom setting, from "Larger Text" to "More Space", so you can take the capture at any zoom level. If we don't have a size on file, we fall back to matching by aspect ratio. When several models share a panel, you pick from all of them. Load another screenshot for the same device and your device and color choices stay put.
+- **Let it find the device.** Drop in a screenshot or video and you get the right bezel. We recognize iPhones, iPads, and Apple Watches by their exact resolution. For Macs, iMac, Studio Display, and Apple TV we recognize the capture size of each macOS display zoom setting, from "Larger Text" to "More Space", so you can take the capture at any zoom level. If we don't have a size on file, we fall back to matching by aspect ratio. When several models share a panel, you pick from all of them. Load another screenshot for the same device and your device and color choices stay put.
 - **Drag and drop** on the Mac. Drop a screenshot or screen recording on the window or the Dock icon.
 - **Paste** on the Mac. Copy a screenshot and press ⌘V, or use Edit ▸ Paste.
 - **Photos and the share sheet** on iPhone and iPad. Import from Photos, or send an image to Bezelbub from any app's share sheet.
@@ -28,6 +28,7 @@ Bezelbub puts your screenshots and screen recordings inside realistic Apple devi
 - **iPhone Duo:** three views, each its own device. Frame the inner display with the phone open (`iphoneduo`), the outer display with the phone closed (`iphoneduoouter`), or the outer display with the phone open and seen from the back (`iphoneduoouteropen`), in portrait or landscape
 - **iPad:** iPad, iPad (A16), iPad Air 11"/13" M2, iPad Air 11"/13" M4, iPad mini, iPad mini (A17 Pro), iPad mini (A20 Pro), iPad Pro 11"/13" M4, iPad Pro 11"/13" M5
 - **Mac:** MacBook Air 13", MacBook Air 13"/15" M5, MacBook Pro 14", MacBook Pro 16", MacBook Pro 14"/16" M5, MacBook Pro 14"/16" with PROLED XDR Display, MacBook Neo, iMac 24", iMac 24" M4, Studio Display (2026). Any display zoom setting works. The Studio Display bezel covers the XDR too, because Apple ships identical art for both
+- **Apple Watch:** Series 11 42mm and 46mm, and Ultra 4, in portrait, with every case and band pairing Apple ships (each pairing is a color). The 46mm bezel also fits Series 10 and Series 12 screenshots, which are the same size
 - **Apple TV:** Apple TV 4K, from 1080p or 4K screenshots
 
 ## The `bezelbub` command-line tool
@@ -76,7 +77,7 @@ bezelbub frame --input shot.png --device iphone17pro \
 
 ### How device detection works
 
-Leave out `--device` and we work out the device from the input's pixel dimensions. For iPhones and iPads that means an exact match on screen resolution, within a pixel. For Macs, iMac, Studio Display, and Apple TV it means an exact match on capture size: every macOS display zoom setting captures at a known pixel size per model, so a 3420×2214 screenshot can only have come from a 15" MacBook Air, whatever zoom it was taken at. Sizes we don't have on file, such as external monitors or downscaled recordings, fall back to aspect-ratio matching. When you frame a display capture, we scale it to fit the bezel's screen.
+Leave out `--device` and we work out the device from the input's pixel dimensions. For iPhones, iPads, and Apple Watches that means an exact match on screen resolution, within a pixel. For Macs, iMac, Studio Display, and Apple TV it means an exact match on capture size: every macOS display zoom setting captures at a known pixel size per model, so a 3420×2214 screenshot can only have come from a 15" MacBook Air, whatever zoom it was taken at. Sizes we don't have on file, such as external monitors or downscaled recordings, fall back to aspect-ratio matching. When you frame a display capture, we scale it to fit the bezel's screen.
 
 Detection succeeds when exactly one device matches. If several models share the size, the error lists them so you can run again with `--device <id>`. If nothing matches, we suggest the nearest devices by aspect ratio. To check before framing anything, run `bezelbub devices --input <path>` or `bezelbub devices --dimensions WxH`.
 

@@ -158,6 +158,56 @@ final class BezelbubKitTests: XCTestCase {
         )
     }
 
+    // MARK: - Apple Watch
+
+    // Each Watch screen size belongs to one catalog entry. The Ultra 4 art
+    // draws its screen at alpha 4 rather than 0; we cleared it so the region
+    // is the 422×514 panel. If the art is ever re-imported without that
+    // step, the Ultra size stops matching and this catches it.
+    func testWatchScreenshotsIdentifyTheirWatch() {
+        let devices = DeviceCatalog.hydrated()
+        for (w, h, id) in [(374, 446, "applewatchs1142"), (416, 496, "applewatchs1146"), (422, 514, "applewatchultra4")] {
+            let matches = DeviceMatcher.match(screenshotWidth: w, screenshotHeight: h, devices: devices)
+            XCTAssertEqual(matches.map(\.device.id), [id], "\(w)×\(h)")
+            XCTAssertEqual(matches.first?.isLandscape, false)
+        }
+    }
+
+    // A Watch is never captured sideways, so a landscape image at a Watch
+    // size must not match (or be suggested for) any Watch.
+    func testLandscapeWatchSizeMatchesNoWatch() {
+        let devices = DeviceCatalog.hydrated()
+        let matches = DeviceMatcher.match(screenshotWidth: 496, screenshotHeight: 416, devices: devices)
+        XCTAssertFalse(matches.contains { !$0.device.hasLandscapeBezel })
+        let nearest = DeviceMatcher.nearest(screenshotWidth: 496, screenshotHeight: 416, devices: devices, limit: 50)
+        XCTAssertFalse(nearest.contains { !$0.device.hasLandscapeBezel }, "\(nearest.map(\.device.id))")
+    }
+
+    func testPortraitOnlyDeviceAlwaysUsesPortraitBezel() throws {
+        let watch = try XCTUnwrap(DeviceCatalog.allDevices.first { $0.id == "applewatchultra4" })
+        XCTAssertEqual(
+            watch.bezelFileName(color: watch.defaultColor, landscape: true),
+            watch.bezelFileName(color: watch.defaultColor, landscape: false)
+        )
+        XCTAssertTrue(watch.bezelFileName(color: watch.defaultColor, landscape: true).hasSuffix("-p.png"))
+    }
+
+    func testCompositeFramesAWatchScreenshot() throws {
+        let devices = DeviceCatalog.hydrated()
+        for id in ["applewatchs1142", "applewatchs1146", "applewatchultra4"] {
+            let device = try XCTUnwrap(devices.first { $0.id == id })
+            let region = try XCTUnwrap(device.screenRegion)
+            let screenshot = try XCTUnwrap(makeSolidImage(width: Int(region.width), height: Int(region.height)))
+            for color in device.colors {
+                let framed = try XCTUnwrap(
+                    FrameCompositor.composite(screenshot: screenshot, device: device, color: color, isLandscape: false),
+                    "\(id) \(color.id)"
+                )
+                XCTAssertGreaterThan(framed.height, framed.width, "\(id) \(color.id) should be portrait")
+            }
+        }
+    }
+
     // MARK: - iPhone Duo
 
     // The Duo's "open, outer display" bezel is the one catalog image whose

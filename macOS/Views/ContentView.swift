@@ -166,7 +166,8 @@ struct ContentView: View {
                                 Text(color.displayName).tag(color.id)
                             }
                         }
-                        .frame(maxWidth: 180)
+                        // Wide enough for Apple Watch case-and-band names.
+                        .frame(maxWidth: 360)
                         .disabled(appState.isExporting)
                     }
 

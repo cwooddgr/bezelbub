@@ -42,7 +42,7 @@ Release order (proposed-by-agent, followed 2026-10-18): the CLI ships before the
 - **The MCP server's version mirrors the CLI's** (decided-by-user 2026-11-15, Charlie: "I think the MCP version should mirror the CLI version", after asking for meaningful bumps and why MCP was under 1.0). So MCP went from 0.4.0 to 1.6.0 alongside CLI 1.6.0. Nothing had recorded a reason for staying under 1.0; it started at 0.1.0 in July and was never declared stable.
 - **Say when an image looks like a camera photo** (decided-by-user 2026-11-15, Charlie answered "a"; for the release after 3.6.0, not built yet). A user picked a 4032×3024 iPhone camera photo and got "No matching device found for 4032×3024 screenshot." I proposed checking for common iPhone camera sizes (4032×3024, 8064×6048, and their portrait forms) and telling the user to pick a screenshot instead.
 
-## Weekly bezel watch, and Apple Watch packs stay out
+## Weekly bezel watch, and Apple Watch (in after all)
 
 > **Author:** Claude Code (coder)
 > **Date:** 2026-12-12
@@ -50,6 +50,6 @@ Release order (proposed-by-agent, followed 2026-10-18): the CLI ships before the
 
 Charlie asked for it: "please check once a week for new product bezels from apple, and if they have any, download them and build them into bezelbub. you can notify leo when this happens. no need to tell him anything unless there's something new." He also said to run it on dgrhub, not as a cloud routine.
 
-Asked whether the job should build new Apple Watch packs too, Charlie chose "a": no. Watch packs are recorded as skipped in `Scripts/bezel-watch/known-packs.json` and reported to leo for his decision, never built automatically.
+Asked whether the job should build new Apple Watch packs too, Charlie first chose "a": no. Later the same day he reconsidered ("maybe it's just my personal bias that's keeping apple watch out of bezelbub, since none of my apps have an apple watch app"), and chose "1a 2b": add Series 11 and Ultra 4 now for the next release, let the weekly job build future Watch packs, and ship every case and band pairing Apple provides rather than a short list. Bands go in the existing color menu, one entry per pairing, because Apple's art fixes which bands come with which case (I proposed that; he asked whether a band menu was needed and then chose the options above).
 
-My choices, not confirmed by Charlie: the job commits and pushes to `main` but never cuts a release or touches versions or App Store text; Vision Pro, Keynote, new product categories, and folded or angled views are handled like Watch packs; leo hears about a failed check only after two weeks running; it runs Sundays at 18:17 MT so the result is in leo's inbox before his Monday cycle; and the integration session uses Claude Opus 5.5.
+My choices, not confirmed by Charlie: the color names ("Natural Titanium with Stone Gray Sport Band") and the defaults (Natural Titanium with Stone Gray Sport Band for Series 11, Natural Titanium with Sand Trail Loop for Ultra 4); the job commits and pushes to `main` but never cuts a release or touches versions or App Store text; Vision Pro, Keynote, new product categories, and folded or angled views are recorded as skipped and reported to leo; leo hears about a failed check only after two weeks running; it runs Sundays at 18:17 MT so the result is in leo's inbox before his Monday cycle; and the integration session uses Claude Opus 5.5.

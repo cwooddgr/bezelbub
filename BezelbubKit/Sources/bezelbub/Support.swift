@@ -346,6 +346,7 @@ struct DeviceInfo: Encodable {
     let colors: [String]
     let landscapeOnly: Bool
     let hasPortraitBezel: Bool
+    let hasLandscapeBezel: Bool
     let screenWidth: Int?
     let screenHeight: Int?
     /// Known capture sizes ("WxH") for display devices, one per macOS
@@ -359,6 +360,7 @@ struct DeviceInfo: Encodable {
         colors = device.colors.map(\.id)
         landscapeOnly = device.landscapeOnly
         hasPortraitBezel = device.hasPortraitBezel
+        hasLandscapeBezel = device.hasLandscapeBezel
         screenWidth = device.screenRegion.map { Int($0.width) }
         screenHeight = device.screenRegion.map { Int($0.height) }
         captureSizes = device.captureSizes.map { "\(Int($0.width))x\(Int($0.height))" }

@@ -26,6 +26,10 @@ public struct DeviceDefinition: Identifiable {
     /// Whether a portrait bezel PNG exists for this device. Macs/iMac ship landscape-only
     /// bezels but are otherwise "normal" (pixel-matched, no screenshot rescaling).
     public var hasPortraitBezel: Bool = true
+    /// Whether a landscape bezel PNG exists for this device. Apple Watch ships
+    /// portrait-only art and is never captured sideways, so a landscape
+    /// screenshot never matches it.
+    public var hasLandscapeBezel: Bool = true
     /// Pixel sizes a screenshot or screen recording of this display can have —
     /// one per macOS display-zoom preset ("Larger Text" … "More Space"), i.e.
     /// the preset's point size × 2, plus any 1× modes — in landscape. Empty for
@@ -42,7 +46,7 @@ public struct DeviceDefinition: Identifiable {
 
     public func bezelFileName(color: DeviceColor, landscape: Bool) -> String {
         let slug = color.fileComponent.lowercased().replacingOccurrences(of: " ", with: "")
-        let useLandscape = landscape || !hasPortraitBezel
+        let useLandscape = (landscape && hasLandscapeBezel) || !hasPortraitBezel
         return "\(id)-\(slug)-\(useLandscape ? "l" : "p").png"
     }
 }
@@ -493,6 +497,85 @@ public enum DeviceCatalog {
                 DeviceColor("Space Black"),
             ],
             defaultColorID: "Silver"
+        ),
+
+        // MARK: - Apple Watch
+        // Portrait only. Each "color" is one of Apple's case and band pairings,
+        // since the art draws both together and not every case comes with every band.
+        // The 46mm screen (416×496) is also what Series 10 and Series 12 capture at.
+        DeviceDefinition(
+            id: "applewatchs1142",
+            displayName: "Apple Watch Series 11 42mm",
+            colors: [
+                DeviceColor("Jet Black Aluminum with Black Sport Band"),
+                DeviceColor("Rose Gold Aluminum with Light Blush Sport Band"),
+                DeviceColor("Silver Aluminum with Neon Yellow Sport Band"),
+                DeviceColor("Silver Aluminum with Purple Fog Sport Band"),
+                DeviceColor("Space Gray Aluminum with Anchor Blue Sport Band"),
+                DeviceColor("Space Gray Aluminum with Black Sport Band"),
+                DeviceColor("Gold Titanium with Light Blush Sport Band"),
+                DeviceColor("Gold Titanium with Purple Fog Sport Band"),
+                DeviceColor("Natural Titanium with Stone Gray Sport Band"),
+                DeviceColor("Slate Titanium with Black Sport Band"),
+                DeviceColor("Jet Black Aluminum with Dark Gray Sport Loop"),
+                DeviceColor("Rose Gold Aluminum with Purple Fog Sport Loop"),
+                DeviceColor("Silver Aluminum with Forest Sport Loop"),
+                DeviceColor("Silver Aluminum with Neon Yellow Sport Loop"),
+                DeviceColor("Space Gray Aluminum with Anchor Blue Sport Loop"),
+                DeviceColor("Space Gray Aluminum with Forest Sport Loop"),
+                DeviceColor("Gold Titanium with Milanese Loop"),
+                DeviceColor("Natural Titanium with Milanese Loop"),
+                DeviceColor("Slate Titanium with Milanese Loop"),
+                DeviceColor("Gold Titanium with Sage Gray Magnetic Link"),
+                DeviceColor("Natural Titanium with Caramel Magnetic Link"),
+                DeviceColor("Slate Titanium with Navy Magnetic Link"),
+            ],
+            defaultColorID: "Natural Titanium with Stone Gray Sport Band",
+            hasLandscapeBezel: false
+        ),
+        DeviceDefinition(
+            id: "applewatchs1146",
+            displayName: "Apple Watch Series 11 46mm",
+            colors: [
+                DeviceColor("Jet Black Aluminum with Black Sport Band"),
+                DeviceColor("Rose Gold Aluminum with Light Blush Sport Band"),
+                DeviceColor("Silver Aluminum with Neon Yellow Sport Band"),
+                DeviceColor("Silver Aluminum with Purple Fog Sport Band"),
+                DeviceColor("Space Gray Aluminum with Anchor Blue Sport Band"),
+                DeviceColor("Space Gray Aluminum with Black Sport Band"),
+                DeviceColor("Gold Titanium with Light Blush Sport Band"),
+                DeviceColor("Gold Titanium with Purple Fog Sport Band"),
+                DeviceColor("Natural Titanium with Stone Gray Sport Band"),
+                DeviceColor("Slate Titanium with Black Sport Band"),
+                DeviceColor("Jet Black Aluminum with Dark Gray Sport Loop"),
+                DeviceColor("Rose Gold Aluminum with Purple Fog Sport Loop"),
+                DeviceColor("Silver Aluminum with Forest Sport Loop"),
+                DeviceColor("Silver Aluminum with Neon Yellow Sport Loop"),
+                DeviceColor("Space Gray Aluminum with Anchor Blue Sport Loop"),
+                DeviceColor("Space Gray Aluminum with Forest Sport Loop"),
+                DeviceColor("Gold Titanium with Milanese Loop"),
+                DeviceColor("Natural Titanium with Milanese Loop"),
+                DeviceColor("Slate Titanium with Milanese Loop"),
+                DeviceColor("Gold Titanium with Sage Gray Magnetic Link"),
+                DeviceColor("Natural Titanium with Caramel Magnetic Link"),
+                DeviceColor("Slate Titanium with Navy Magnetic Link"),
+            ],
+            defaultColorID: "Natural Titanium with Stone Gray Sport Band",
+            hasLandscapeBezel: false
+        ),
+        DeviceDefinition(
+            id: "applewatchultra4",
+            displayName: "Apple Watch Ultra 4",
+            colors: [
+                DeviceColor("Black Titanium with Burgundy Alpine Loop"),
+                DeviceColor("Black Titanium with Translucent Black Ocean Band"),
+                DeviceColor("Black Titanium with Burgundy Trail Loop"),
+                DeviceColor("Natural Titanium with Desert Alpine Loop"),
+                DeviceColor("Natural Titanium with Translucent Gray Ocean Band"),
+                DeviceColor("Natural Titanium with Sand Trail Loop"),
+            ],
+            defaultColorID: "Natural Titanium with Sand Trail Loop",
+            hasLandscapeBezel: false
         ),
 
         // MARK: - Apple TV
