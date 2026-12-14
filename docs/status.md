@@ -2,6 +2,12 @@
 
 The current status is the one line at the top of `CLAUDE.md`. When it's replaced, the old line moves here with its date. Newest first.
 
+## 2026-12-14
+
+Old status line, replaced when 3.7.0 went live (leo directive, 2026-12-14):
+
+> **Status (2026-12-12):** 3.7.0 (Apple Watch, 51 devices; macOS 21, iOS 17) is waiting for review on both platforms, resubmitted 2026-12-12 after a brief pull (the planned Watch screenshot was dropped) and registered with the release watch; CLI 1.7.0 is on the tap and MCP 1.7.0 is on npm and the registry. The 14" PROLED capture table is still the inferred native size only.
+
 ## 2026-12-12
 
 > **Author:** Claude Code (coder) · **Date:** 2026-12-12 · **Status:** facts from this session; the decisions behind them are in `docs/decisions.md`

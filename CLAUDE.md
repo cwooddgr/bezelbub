@@ -2,7 +2,7 @@
 
 macOS + iOS app that composites device bezels onto screenshots and screen recordings. Built with SwiftUI, targeting macOS 14+ and iOS 17+. Tier 1. Also ships the headless `bezelbub` CLI (GitHub release + Homebrew tap) and an MCP server (`bezelbub-mcp/`, npm `@dgr_labs/bezelbub-mcp`). Team `2CTUXD4C44`.
 
-**Status (2026-12-12):** 3.7.0 (Apple Watch, 51 devices; macOS 21, iOS 17) is waiting for review on both platforms, resubmitted 2026-12-12 after a brief pull (the planned Watch screenshot was dropped) and registered with the release watch; CLI 1.7.0 is on the tap and MCP 1.7.0 is on npm and the registry. The 14" PROLED capture table is still the inferred native size only.
+**Status (2026-12-14):** 3.7.0 (Apple Watch, 51 devices; macOS build 21, iOS build 17) is live on both platforms (READY_FOR_SALE; release-watch applied both releases 2026-12-12); CLI 1.7.0 is on the tap and MCP 1.7.0 is on npm and the registry. The 14" PROLED capture table is still the inferred native size only.
 
 ## Docs map
 
